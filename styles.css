@@ -41,3 +41,9 @@ a:focus {
   min-height: 32px;
   width: 32px;
 }
+
+@media (min-width: 992px) {
+  #quarto-header .navbar-nav.ms-auto {
+    margin-inline-end: clamp(3rem, 7vw, 7rem);
+  }
+}

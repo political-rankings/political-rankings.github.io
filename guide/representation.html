@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Representation and Measurement – A Practical Guide to Ranking Data Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./patterns.html" rel="next">
+<link href="./collection.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./representation.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Representation and Measurement</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="mb-2"><a href="../index.html">Home</a> &middot; <a href="../data/index.html">Database</a></div>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Practical Guide to Ranking Data Analysis</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivating-application.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Motivating Application: Ranked-Choice Voting</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./collection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Collecting Ranking Data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./representation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Representation and Measurement</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Discovering Latent Patterns</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Inference</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./replication-checklist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Concluding Remarks</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#formats" id="toc-formats" class="nav-link active" data-scroll-target="#formats"><span class="header-section-number">4.1</span> Ranking and Ordering Formats</a></li>
+  <li><a href="#descriptive" id="toc-descriptive" class="nav-link" data-scroll-target="#descriptive"><span class="header-section-number">4.2</span> Descriptive Inference with Ranking-Based Quantities</a></li>
+  <li><a href="#model-based-representation-of-rankings" id="toc-model-based-representation-of-rankings" class="nav-link" data-scroll-target="#model-based-representation-of-rankings"><span class="header-section-number">4.3</span> Model-Based Representation of Rankings</a>
+  <ul class="collapse">
+  <li><a href="#random-utility" id="toc-random-utility" class="nav-link" data-scroll-target="#random-utility"><span class="header-section-number">4.3.1</span> The Random-Utility Representation</a></li>
+  <li><a href="#distance" id="toc-distance" class="nav-link" data-scroll-target="#distance"><span class="header-section-number">4.3.2</span> The Distance-Based Representation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Representation and Measurement</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="formats" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="formats"><span class="header-section-number">4.1</span> Ranking and Ordering Formats</h2>
+<!-- script: 01-ranking-and-ordering -->
+<p><a href="downloads/01-ranking-and-ordering.R">R script</a> · <a href="data/alaska-survey-ranking-profiles.csv">alaska-survey-ranking-profiles.csv</a></p>
+<p>This example uses candidate rankings from the 2022 U.S. House general election survey in Alaska. The accompanying CSV has one row per observed ranking profile and a frequency count, with no individual identifiers or covariates. The data are derived from the chapter’s survey replication file; the full provenance and preparation are documented separately.</p>
+<p><strong>Read the analysis-ready data</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>profiles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'data/alaska-survey-ranking-profiles.csv'</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>candidates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'Peltola'</span>, <span class="st">'Begich'</span>, <span class="st">'Palin'</span>, <span class="st">'Bye'</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(profiles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Peltola Begich Palin Bye  n
+1       1      3     4   2 36
+2       4      2     1   3 27
+3       1      2     4   3 22
+4       4      1     2   3 19
+5       3      1     2   4 13
+6       3      2     1   4 12</code></pre>
+</div>
+</div>
+<p>In the ranking format, columns identify candidates and entries are ranks. In the ordering format, columns identify ranking positions and entries are candidate names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>orderings <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">apply</span>(profiles[candidates], <span class="dv">1</span>L, \(x) candidates[<span class="fu">order</span>(x)]))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(orderings) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">'choice_'</span>, <span class="fu">seq_along</span>(candidates))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">data.frame</span>(orderings, <span class="at">n =</span> profiles<span class="sc">$</span>n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  choice_1 choice_2 choice_3 choice_4  n
+1  Peltola      Bye   Begich    Palin 36
+2    Palin   Begich      Bye  Peltola 27
+3  Peltola   Begich      Bye    Palin 22
+4   Begich    Palin      Bye  Peltola 19
+5   Begich    Palin  Peltola      Bye 13
+6    Palin   Begich  Peltola      Bye 12</code></pre>
+</div>
+</div>
+<p><strong>Summarize ranking profiles</strong></p>
+<p>The frequency column represents the number of observations with that profile. Use it to calculate proportions; treating each unique profile as one voter would change the analysis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>profiles<span class="sc">$</span>prop <span class="ot">&lt;-</span> profiles<span class="sc">$</span>n <span class="sc">/</span> <span class="fu">sum</span>(profiles<span class="sc">$</span>n)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(profiles[<span class="fu">order</span>(<span class="sc">-</span>profiles<span class="sc">$</span>prop), ], <span class="dv">10</span>L)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Peltola Begich Palin Bye  n       prop
+1        1      3     4   2 36 0.16981132
+2        4      2     1   3 27 0.12735849
+3        1      2     4   3 22 0.10377358
+4        4      1     2   3 19 0.08962264
+5        3      1     2   4 13 0.06132075
+6        3      2     1   4 12 0.05660377
+7        1      4     2   3 10 0.04716981
+8        1      4     3   2  9 0.04245283
+9        2      3     1   4  7 0.03301887
+10       1      2     3   4  6 0.02830189</code></pre>
+</div>
+</div>
+<p><strong>Interpretation</strong></p>
+<p>A ranking such as (1, 3, 4, 2) means that Peltola is first, Bye second, Begich third, and Palin fourth. The numeric ranking and ordering representations contain the same information.</p>
+<p>The aggregate is small enough to inspect directly and retains the complete distribution of ranking profiles.</p>
+<p><strong>Put one candidate in each row</strong></p>
+<p>Suppose you want to group observations by candidate. A long table gives each profile four rows, one per candidate, and keeps the same count on those four rows. In base R, <code>stack()</code> collects the rank values into one column and their candidate names into another.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">stack</span>(profiles[candidates])</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(long) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"rank"</span>, <span class="st">"candidate"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>long<span class="sc">$</span>profile <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(profiles)), <span class="at">times =</span> <span class="fu">length</span>(candidates))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>long<span class="sc">$</span>n <span class="ot">&lt;-</span> profiles<span class="sc">$</span>n[long<span class="sc">$</span>profile]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>long[long<span class="sc">$</span>profile <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">c</span>(<span class="st">"profile"</span>, <span class="st">"candidate"</span>, <span class="st">"rank"</span>, <span class="st">"n"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   profile candidate rank  n
+1        1   Peltola    1 36
+25       1    Begich    3 36
+49       1     Palin    4 36
+73       1       Bye    2 36</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>first <span class="ot">&lt;-</span> <span class="fu">subset</span>(long, rank <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(n <span class="sc">~</span> candidate, <span class="at">data =</span> first, <span class="at">FUN =</span> sum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  candidate  n
+1   Peltola 88
+2    Begich 48
+3     Palin 59
+4       Bye 17</code></pre>
+</div>
+</div>
+<p>The first profile represents 36 responses. Summing its count across all four candidate rows would count those responses four times. Selecting the first-ranked candidate gives exactly one contribution per response. Summing the counts then recovers the first-choice totals from the introduction.</p>
+<!-- end script -->
+</section>
+<section id="descriptive" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="descriptive"><span class="header-section-number">4.2</span> Descriptive Inference with Ranking-Based Quantities</h2>
+<!-- script: 02-ranking-quantities -->
+<p><a href="downloads/02-ranking-quantities.R">R script</a> · <a href="data/alaska-survey-ranking-profiles.csv">alaska-survey-ranking-profiles.csv</a></p>
+<p>Each survey profile has a count. Expand those counts to give each of the 212 responses one row for the bootstrap. The survey has no anchor item, so the direct analysis treats each response as passing the attention check.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>profiles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/alaska-survey-ranking-profiles.csv"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>candidates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Begich"</span>, <span class="st">"Bye"</span>, <span class="st">"Palin"</span>, <span class="st">"Peltola"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>responses <span class="ot">&lt;-</span> profiles[<span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(profiles)), profiles<span class="sc">$</span>n), candidates]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(responses) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"ch_"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>responses<span class="sc">$</span>id <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(responses))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>responses<span class="sc">$</span>anc <span class="ot">&lt;-</span> <span class="dv">1</span>L</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> rankingQ<span class="sc">::</span><span class="fu">imprr_direct</span>(<span class="at">data =</span> responses, <span class="at">J =</span> <span class="dv">4</span>, <span class="at">main_q =</span> <span class="st">"ch"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>                              <span class="at">anc_correct =</span> <span class="st">"anc"</span>, <span class="at">n_bootstrap =</span> <span class="dv">200</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>                              <span class="at">seed =</span> <span class="dv">20260827</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>estimates <span class="ot">&lt;-</span> fit<span class="sc">$</span>results</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(candidates)) {</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  item <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"ch_"</span>, i)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  estimates<span class="sc">$</span>item[estimates<span class="sc">$</span>item <span class="sc">==</span> item] <span class="ot">&lt;-</span> candidates[i]</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  estimates<span class="sc">$</span>outcome <span class="ot">&lt;-</span> <span class="fu">gsub</span>(item, candidates[i], estimates<span class="sc">$</span>outcome, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(estimates[<span class="fu">c</span>(<span class="st">"qoi"</span>, <span class="st">"item"</span>, <span class="st">"outcome"</span>, <span class="st">"mean"</span>, <span class="st">"lower"</span>, <span class="st">"upper"</span>)], <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">qoi</th>
+<th style="text-align: left;">item</th>
+<th style="text-align: left;">outcome</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">lower</th>
+<th style="text-align: right;">upper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">average rank</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Avg: Begich</td>
+<td style="text-align: right;">2.335</td>
+<td style="text-align: right;">2.184</td>
+<td style="text-align: right;">2.476</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Ranked 1</td>
+<td style="text-align: right;">0.229</td>
+<td style="text-align: right;">0.170</td>
+<td style="text-align: right;">0.297</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Ranked 2</td>
+<td style="text-align: right;">0.342</td>
+<td style="text-align: right;">0.278</td>
+<td style="text-align: right;">0.401</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Ranked 3</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: right;">0.354</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Ranked 4</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">0.184</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">v. Bye</td>
+<td style="text-align: right;">0.605</td>
+<td style="text-align: right;">0.547</td>
+<td style="text-align: right;">0.665</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">v. Palin</td>
+<td style="text-align: right;">0.579</td>
+<td style="text-align: right;">0.509</td>
+<td style="text-align: right;">0.642</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">v. Peltola</td>
+<td style="text-align: right;">0.482</td>
+<td style="text-align: right;">0.415</td>
+<td style="text-align: right;">0.561</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Top-1</td>
+<td style="text-align: right;">0.229</td>
+<td style="text-align: right;">0.170</td>
+<td style="text-align: right;">0.297</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Top-2</td>
+<td style="text-align: right;">0.571</td>
+<td style="text-align: right;">0.509</td>
+<td style="text-align: right;">0.637</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Begich</td>
+<td style="text-align: left;">Top-3</td>
+<td style="text-align: right;">0.866</td>
+<td style="text-align: right;">0.816</td>
+<td style="text-align: right;">0.910</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">average rank</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Avg: Bye</td>
+<td style="text-align: right;">2.796</td>
+<td style="text-align: right;">2.693</td>
+<td style="text-align: right;">2.888</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Ranked 1</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.118</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Ranked 2</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">0.330</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Ranked 3</td>
+<td style="text-align: right;">0.419</td>
+<td style="text-align: right;">0.358</td>
+<td style="text-align: right;">0.491</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Ranked 4</td>
+<td style="text-align: right;">0.228</td>
+<td style="text-align: right;">0.174</td>
+<td style="text-align: right;">0.278</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">v. Begich</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">0.453</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">v. Palin</td>
+<td style="text-align: right;">0.444</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;">0.509</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">v. Peltola</td>
+<td style="text-align: right;">0.366</td>
+<td style="text-align: right;">0.302</td>
+<td style="text-align: right;">0.434</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Top-1</td>
+<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.118</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Top-2</td>
+<td style="text-align: right;">0.353</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;">0.420</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Bye</td>
+<td style="text-align: left;">Top-3</td>
+<td style="text-align: right;">0.772</td>
+<td style="text-align: right;">0.722</td>
+<td style="text-align: right;">0.826</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">average rank</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Avg: Palin</td>
+<td style="text-align: right;">2.556</td>
+<td style="text-align: right;">2.409</td>
+<td style="text-align: right;">2.703</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Ranked 1</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">0.340</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Ranked 2</td>
+<td style="text-align: right;">0.241</td>
+<td style="text-align: right;">0.193</td>
+<td style="text-align: right;">0.297</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Ranked 3</td>
+<td style="text-align: right;">0.117</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">0.160</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Ranked 4</td>
+<td style="text-align: right;">0.360</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;">0.420</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">v. Begich</td>
+<td style="text-align: right;">0.421</td>
+<td style="text-align: right;">0.358</td>
+<td style="text-align: right;">0.491</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">v. Bye</td>
+<td style="text-align: right;">0.556</td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.613</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">v. Peltola</td>
+<td style="text-align: right;">0.466</td>
+<td style="text-align: right;">0.406</td>
+<td style="text-align: right;">0.533</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Top-1</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">0.340</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Top-2</td>
+<td style="text-align: right;">0.523</td>
+<td style="text-align: right;">0.462</td>
+<td style="text-align: right;">0.585</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Palin</td>
+<td style="text-align: left;">Top-3</td>
+<td style="text-align: right;">0.640</td>
+<td style="text-align: right;">0.580</td>
+<td style="text-align: right;">0.703</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">average rank</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Avg: Peltola</td>
+<td style="text-align: right;">2.313</td>
+<td style="text-align: right;">2.123</td>
+<td style="text-align: right;">2.500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Ranked 1</td>
+<td style="text-align: right;">0.411</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">0.477</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Ranked 2</td>
+<td style="text-align: right;">0.142</td>
+<td style="text-align: right;">0.094</td>
+<td style="text-align: right;">0.184</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Ranked 3</td>
+<td style="text-align: right;">0.169</td>
+<td style="text-align: right;">0.123</td>
+<td style="text-align: right;">0.217</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">marginal ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Ranked 4</td>
+<td style="text-align: right;">0.278</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">0.335</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">v. Begich</td>
+<td style="text-align: right;">0.518</td>
+<td style="text-align: right;">0.439</td>
+<td style="text-align: right;">0.585</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">v. Bye</td>
+<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.566</td>
+<td style="text-align: right;">0.698</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pairwise ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">v. Palin</td>
+<td style="text-align: right;">0.534</td>
+<td style="text-align: right;">0.467</td>
+<td style="text-align: right;">0.594</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Top-1</td>
+<td style="text-align: right;">0.411</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">0.477</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Top-2</td>
+<td style="text-align: right;">0.553</td>
+<td style="text-align: right;">0.481</td>
+<td style="text-align: right;">0.623</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">top-k ranking</td>
+<td style="text-align: left;">Peltola</td>
+<td style="text-align: left;">Top-3</td>
+<td style="text-align: right;">0.722</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.778</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Average rank summarizes a candidate’s position across ballots. Marginal probabilities describe each individual position. Top-k probabilities accumulate those positions, and pairwise probabilities compare two candidates wherever they appear on a ballot. The last three columns give the bootstrap mean and interval endpoints. Figure 4 uses the same estimator. Expanding profiles in grouped order can change individual bootstrap draws.</p>
+<p>Figure 4 uses the estimates from the original survey row order, including the manuscript’s bootstrap interval endpoints.</p>
+<p><a href="figure-code/figure-4.R">Plotting code</a> · <a href="figure-code/figure-4.rds">Plot data</a> · <a href="figures/figure-4.pdf">Vector PDF</a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"figure-code/figure-4.R"</span>, <span class="at">local =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-4.png" class="img-fluid figure-img"></p>
+<figcaption>Manuscript Figure 4. Selected Ranking-Based Quantities based on Candidate Rankings.</figcaption>
+</figure>
+</div>
+<!-- end script -->
+</section>
+<section id="model-based-representation-of-rankings" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="model-based-representation-of-rankings"><span class="header-section-number">4.3</span> Model-Based Representation of Rankings</h2>
+<section id="random-utility" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="random-utility"><span class="header-section-number">4.3.1</span> The Random-Utility Representation</h3>
+<!-- script: 04-plackett-luce -->
+<p><a href="downloads/04-plackett-luce.R">R script</a> · <a href="data/alaska-cvr-rank-profiles.csv">alaska-cvr-rank-profiles.csv</a></p>
+<p>The Plackett-Luce model estimates relative candidate worth from ranked choices. The input is a compact count table of candidate-column rankings from the 2022 Alaska U.S. House election. Zero means the candidate was not ranked under the original chapter’s recoding. Frequency weights retain the number of ballots that share each ranking.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PlackettLuce)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>profiles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'data/alaska-cvr-rank-profiles.csv'</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>candidates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'Begich, Nick'</span>, <span class="st">'Bye, Chris'</span>, <span class="st">'Palin, Sarah'</span>, <span class="st">'Peltola, Mary S.'</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>rankings <span class="ot">&lt;-</span> <span class="fu">as.rankings</span>(<span class="fu">as.matrix</span>(profiles[candidates]), <span class="at">input =</span> <span class="st">'rankings'</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">PlackettLuce</span>(rankings, <span class="at">weights =</span> profiles<span class="sc">$</span>n)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>worth <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit, <span class="at">log =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>worth</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Begich, Nick       Bye, Chris     Palin, Sarah Peltola, Mary S. 
+       0.2103988        0.1370475        0.1616709        0.4908828 </code></pre>
+</div>
+</div>
+<p><strong>Utilities and predicted first-choice probability</strong></p>
+<p>With Begich as the reference, the utility scale is relative rather than absolute. The normalized worth gives the predicted first-choice probability from the complete set.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>utility <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit, <span class="at">ref =</span> <span class="st">'Begich, Nick'</span>, <span class="at">log =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>probability <span class="ot">&lt;-</span> <span class="fu">exp</span>(utility) <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">exp</span>(utility))</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">candidate =</span> <span class="fu">names</span>(utility), utility, probability, <span class="at">row.names =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         candidate    utility probability
+1     Begich, Nick  0.0000000   0.2103988
+2       Bye, Chris -0.4286771   0.1370475
+3     Palin, Sarah -0.2634421   0.1616709
+4 Peltola, Mary S.  0.8472006   0.4908828</code></pre>
+</div>
+</div>
+<p>A model estimated from the complete ranking information can be compared with raw first-choice vote shares. The preprocessing script constructs the ranking matrix separately so readers can focus on the model here.</p>
+<p><a href="figure-code/figure-5.R">Plotting code</a> · <a href="figure-code/figure-5.rds">Plot data</a> · <a href="figures/figure-5.pdf">Vector PDF</a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"figure-code/figure-5.R"</span>, <span class="at">local =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/figure-5.png" class="img-fluid figure-img"></p>
+<figcaption>Manuscript Figure 5. Candidate Utility and First-Choice Probability via the Plackett-Luce Model.</figcaption>
+</figure>
+</div>
+<!-- end script -->
+</section>
+<section id="distance" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="distance"><span class="header-section-number">4.3.2</span> The Distance-Based Representation</h3>
+<!-- script: 06-distance-based-representation -->
+<p><a href="downloads/06-distance-based-representation.R">R script</a> · <a href="data/alaska-survey-ranking-profiles.csv">alaska-survey-ranking-profiles.csv</a> · <a href="data/survey-party-rank-moments.csv">survey-party-rank-moments.csv</a></p>
+<p>Rank distance describes how dissimilar two complete rankings are. The Alaska survey ranking profiles give a small example; the accompanying counts retain the empirical frequencies.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>profiles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'data/alaska-survey-ranking-profiles.csv'</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>candidates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'Peltola'</span>, <span class="st">'Begich'</span>, <span class="st">'Palin'</span>, <span class="st">'Bye'</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>ranks <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(profiles[candidates])</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> profiles<span class="sc">$</span>n <span class="sc">/</span> <span class="fu">sum</span>(profiles<span class="sc">$</span>n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Squared Spearman distance is the sum of squared differences between corresponding ranks. The footrule distance is the sum of absolute rank differences.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>d_squared <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(ranks, <span class="at">method =</span> <span class="st">'euclidean'</span>))<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>d_footrule <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(ranks, <span class="at">method =</span> <span class="st">'manhattan'</span>))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(d_squared)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(d_footrule)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8</code></pre>
+</div>
+</div>
+<p>The expected distance between two independently drawn rankings is the frequency-weighted average across all profile pairs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pair_weights <span class="ot">&lt;-</span> <span class="fu">outer</span>(weights, weights)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">squared_spearman =</span> <span class="fu">sum</span>(pair_weights <span class="sc">*</span> d_squared),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">footrule =</span> <span class="fu">sum</span>(pair_weights <span class="sc">*</span> d_footrule))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>squared_spearman         footrule 
+        9.698736         4.775721 </code></pre>
+</div>
+</div>
+<p>These descriptive calculations retain the full distribution of rankings and avoid treating every profile as equally frequent. <strong>How much dispersion is associated with party?</strong></p>
+<p>The replication script keeps 46 Democrats and 66 Republicans with complete rankings. Within each group, twice the sum of the candidate rank variances gives the expected squared distance between two independent draws. Weight these distances by group size. Differences between the two groups’ mean ranks account for the remainder.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>moments <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/survey-party-rank-moments.csv"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>dem <span class="ot">&lt;-</span> <span class="fu">subset</span>(moments, party <span class="sc">==</span> <span class="st">"Democrat"</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>rep_group <span class="ot">&lt;-</span> <span class="fu">subset</span>(moments, party <span class="sc">==</span> <span class="st">"Republican"</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> dem<span class="sc">$</span>n[<span class="dv">1</span>] <span class="sc">/</span> (dem<span class="sc">$</span>n[<span class="dv">1</span>] <span class="sc">+</span> rep_group<span class="sc">$</span>n[<span class="dv">1</span>])</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>within <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(p <span class="sc">*</span> dem<span class="sc">$</span>variance_rank <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> rep_group<span class="sc">$</span>variance_rank)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>between <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">sum</span>((dem<span class="sc">$</span>mean_rank <span class="sc">-</span> rep_group<span class="sc">$</span>mean_rank)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> within <span class="sc">+</span> between</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">total =</span> total, <span class="at">within =</span> within, <span class="at">between =</span> between,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">percent_between =</span> <span class="dv">100</span> <span class="sc">*</span> between <span class="sc">/</span> total), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          total          within         between percent_between 
+         9.4324          5.9712          3.4611         36.6943 </code></pre>
+</div>
+</div>
+<p>Differences in mean candidate ranks between Democratic and Republican voters account for 36.69% of the total ranking dispersion among these 112 respondents.</p>
+<!-- end script -->
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./collection.html" class="pagination-link" aria-label="Collecting Ranking Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Collecting Ranking Data</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./patterns.html" class="pagination-link" aria-label="Discovering Latent Patterns">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Discovering Latent Patterns</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

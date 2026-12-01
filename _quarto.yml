@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - guide/**
 
 website:
   title: "PRD"
@@ -9,8 +11,12 @@ website:
     title: false
     left:
       - href: index.qmd
-        text: Data
-      # - about.qmd
+        text: Home
+    right:
+      - href: data/index.qmd
+        text: Database
+      - href: /guide/index.html
+        text: Practical guide
 
 format:
   html:
