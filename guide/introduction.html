@@ -136,7 +136,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="mb-2"><a href="../index.html">Home</a> &middot; <a href="../data/index.html">Database</a></div>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">A Practical Guide to Ranking Data Analysis</a> 
+      <a href="./index.html">A Practical Guide to Ranking Data Analysis</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -204,7 +204,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#datasets" id="toc-datasets" class="nav-link active" data-scroll-target="#datasets">Processed datasets</a></li>
+  <li><a href="#first-choices" id="toc-first-choices" class="nav-link active" data-scroll-target="#first-choices">Count first choices in R</a></li>
+  <li><a href="#datasets" id="toc-datasets" class="nav-link" data-scroll-target="#datasets">Processed datasets</a></li>
   </ul>
 </nav>
     </div>
@@ -232,7 +233,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <!-- script: index -->
 <p>Who received the most first choices in the Alaska survey? You can answer from just 24 ranking profiles. Each row represents a different ordering of the candidates. Its count tells you how many people submitted that ranking.</p>
-<p><strong>Start in R</strong></p>
+<section id="first-choices" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="first-choices">Count first choices in R</h2>
 <p><a href="downloads/ranking-data-lab.zip">Download the R project, scripts and processed data</a>. Unzip the folder and open <code>ranking-data-lab.Rproj</code> in RStudio, or start R in the extracted directory containing <code>data</code>. This first calculation uses base R.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>profiles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/alaska-survey-ranking-profiles.csv"</span>)</span>
@@ -245,12 +247,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <!-- end script -->
+<p>Peltola was the first choice of 88 of the 212 respondents who ranked all four candidates (41.5%). The frequency column matters here. Six of the 24 possible orderings put each candidate first, so counting each row once would give every candidate 25%. Summing <code>n</code> counts the people who submitted each ordering.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/figure-1.png" class="img-fluid figure-img"></p>
 <figcaption>Manuscript Figure 1. An Overview of Practical Ranking Data Analysis.</figcaption>
 </figure>
 </div>
+</section>
 <section id="datasets" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="datasets">Processed datasets</h2>
 <p>Start with the survey profiles to learn how R represents rankings. Use the election profiles to work with partial ballots, and the fitted-model inputs to reproduce predictions and uncertainty. All eight inputs come with the <a href="downloads/ranking-data-lab.zip">R project</a>. Each file is also available below.</p>

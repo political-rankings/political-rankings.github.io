@@ -47,3 +47,24 @@ a:focus {
     margin-inline-end: clamp(3rem, 7vw, 7rem);
   }
 }
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+
+.resource-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border: 1px solid #ccdce4;
+  border-top: 3px solid #0171b0;
+  border-radius: 0.35rem;
+}
+
+.resource-panel h2 { margin-top: 0; border: 0; }
+.resource-panel p:has(.btn) { margin-top: auto; }
+.resource-panel p:last-child { margin-bottom: 0; }

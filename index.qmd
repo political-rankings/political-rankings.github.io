@@ -3,16 +3,26 @@ title: "Political Rankings"
 toc: false
 ---
 
-How do voters rank candidates, and how do researchers use those rankings to study political preferences? This site brings together published ranking datasets and a practical guide to analyzing them in R.
+Researchers use rankings to study how people compare candidates, policies, and political values. Explore the data behind published studies or work through a ranking analysis in R.
 
+::: {.resource-grid}
+::: {.resource-panel}
 ## Database of political rankings
 
-The first release brings together 52 datasets from 27 political science studies published between 2005 and 2025. Explore examples of findings replicated with these data, or download the database, codebook, and accompanying paper.
+Find **52 datasets from 27 political science studies** published between 2005 and 2025. The codebook documents the collection, and four replication examples show how researchers have used the data.
 
-[Explore the database](data/index.qmd)
+[Explore the database](data/index.qmd){.btn .btn-primary}
 
-## A practical guide to ranking data analysis
+[Get the codebook](data/index.qmd#codebook)
+:::
 
-Work through a ranked ballot example from Alaska, from recording voter preferences to estimating how often a candidate ranks first. The guide accompanies Yuki Atsusaka and Theodore Landsman’s book chapter and includes worked R examples, processed datasets, and a downloadable project for offline use.
+::: {.resource-panel}
+## Practical guide to ranking data analysis
 
-[Read the practical guide](guide/index.html)
+Start with a question from the 2022 Alaska election survey: Who received the most first choices? Use the worked R examples to read ranked ballots, summarize preferences, and interpret model predictions.
+
+[Read the practical guide](guide/index.html){.btn .btn-primary}
+
+[Try the first R example](guide/introduction.html#first-choices)
+:::
+:::

@@ -100,7 +100,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="mb-2"><a href="../index.html">Home</a> &middot; <a href="../data/index.html">Database</a></div>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">A Practical Guide to Ranking Data Analysis</a> 
+      <a href="./index.html">A Practical Guide to Ranking Data Analysis</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -168,7 +168,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a></li>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#choose-an-example" id="toc-choose-an-example" class="nav-link" data-scroll-target="#choose-an-example">Choose an example</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -198,9 +201,17 @@ ul.task-list li input[type="checkbox"] {
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1>
 <p>This guide accompanies Yuki Atsusaka and Theodore Landsman’s <em>Practical Framework for Ranking Data Analysis in Political Science</em>. Follow the chapter section by section to see how a ranked ballot becomes an R dataset, how to estimate quantities such as the probability of ranking a candidate first, and how to interpret model predictions and experimental effects. <a href="https://doi.org/10.31235/osf.io/r3nsm_v1">Chapter preprint, DOI 10.31235/osf.io/r3nsm_v1</a></p>
-<p>The <a href="./introduction.html">Introduction</a> includes the processed datasets and instructions for running the examples. The <a href="downloads/ranking-data-lab.zip">reader project</a> bundles the data and R scripts for offline use.</p>
+<section id="choose-an-example" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="choose-an-example">Choose an example</h2>
+<ul>
+<li><a href="./introduction.html#first-choices">Count first choices in R</a>. Use four candidate columns and one frequency column to tally responses to the Alaska survey. This example runs in base R.</li>
+<li><a href="./representation.html#formats">Read a ranked ballot</a>. Compare two ways to store the same preferences: one column per candidate or one column per rank position.</li>
+<li><a href="./inference.html#prediction">Estimate first-choice probabilities</a>. Compare model predictions for three voter profiles and examine their uncertainty.</li>
+</ul>
+<p><a href="downloads/ranking-data-lab.zip">Download the reader project (ZIP)</a> to run the examples offline. The <a href="./introduction.html#datasets">dataset descriptions</a> explain what each file contains and which observations enter each analysis.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
